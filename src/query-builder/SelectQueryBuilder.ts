@@ -2716,7 +2716,8 @@ export class SelectQueryBuilder<Entity extends ObjectLiteral>
             if (
                 !(
                     DriverUtils.isPostgresFamily(driver) ||
-                    driver.options.type === "cockroachdb"
+                    driver.options.type === "cockroachdb" ||
+                    (DriverUtils.isMySQLFamily(driver) && DriverUtils.isReleaseVersionOrGreater(driver, "8.0.0"))
                 )
             ) {
                 throw new TypeORMError(
