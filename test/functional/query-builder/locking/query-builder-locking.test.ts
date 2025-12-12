@@ -872,7 +872,8 @@ describe("query builder > locking", () => {
             connections.map(async (connection) => {
                 if (
                     connection.driver.options.type !== "postgres" &&
-                    connection.driver.options.type !== "cockroachdb"
+                    connection.driver.options.type !== "cockroachdb" &&
+                    !(DriverUtils.isMySQLFamily(connection.driver) && DriverUtils.isReleaseVersionOrGreater(connection.driver, "8.0.0"))
                 ) {
                     return
                 }
@@ -900,7 +901,8 @@ describe("query builder > locking", () => {
             connections.map(async (connection) => {
                 if (
                     connection.driver.options.type !== "postgres" &&
-                    connection.driver.options.type !== "cockroachdb"
+                    connection.driver.options.type !== "cockroachdb" &&
+                    !(DriverUtils.isMySQLFamily(connection.driver) && DriverUtils.isReleaseVersionOrGreater(connection.driver, "8.0.0"))
                 ) {
                     return
                 }
@@ -924,7 +926,8 @@ describe("query builder > locking", () => {
             connections.map(async (connection) => {
                 if (
                     connection.driver.options.type !== "postgres" &&
-                    connection.driver.options.type !== "cockroachdb"
+                    connection.driver.options.type !== "cockroachdb" &&
+                    !(DriverUtils.isMySQLFamily(connection.driver) && DriverUtils.isReleaseVersionOrGreater(connection.driver, "8.0.0"))
                 ) {
                     return
                 }
@@ -949,7 +952,8 @@ describe("query builder > locking", () => {
             connections.map(async (connection) => {
                 if (
                     connection.driver.options.type !== "postgres" &&
-                    connection.driver.options.type !== "cockroachdb"
+                    connection.driver.options.type !== "cockroachdb" &&
+                    !(DriverUtils.isMySQLFamily(connection.driver) && DriverUtils.isReleaseVersionOrGreater(connection.driver, "8.0.0"))
                 ) {
                     return
                 }
@@ -981,7 +985,10 @@ describe("query builder > locking", () => {
     it("should allow using lockTables on all types of locking", () =>
         Promise.all(
             connections.map(async (connection) => {
-                if (connection.driver.options.type !== "postgres") {
+                if (
+                    connection.driver.options.type !== "postgres" &&
+                    !(DriverUtils.isMySQLFamily(connection.driver) && DriverUtils.isReleaseVersionOrGreater(connection.driver, "8.0.0"))
+                ) {
                     return
                 }
 
@@ -1026,7 +1033,8 @@ describe("query builder > locking", () => {
             connections.map(async (connection) => {
                 if (
                     connection.driver.options.type !== "postgres" &&
-                    connection.driver.options.type !== "cockroachdb"
+                    connection.driver.options.type !== "cockroachdb" &&
+                    !(DriverUtils.isMySQLFamily(connection.driver) && DriverUtils.isReleaseVersionOrGreater(connection.driver, "8.0.0"))
                 ) {
                     return
                 }
